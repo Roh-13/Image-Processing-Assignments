@@ -38,3 +38,4 @@ LLM Generated images of the same on pic1.jpg
 
 - Ensure you have the required dependencies installed before running the notebook.
 - Dependencies: numpy, matplotlib, PIL
+- Please merge the zip files they were larger than 10MB so seperated.
