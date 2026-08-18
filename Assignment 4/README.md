@@ -1,26 +1,50 @@
-# Assignment 4 - Image Processing
+# Assignment 4 — Mean-Shift Segmentation
 
-This folder contains the solutions for Assignment 4 of the Image Processing course.
+Image Processing | CS40019 | IIT Kharagpur | Autumn 25–26
 
-Rohan Singh
-23EC30038
 
-LLM was not used in this assignment.
-## Contents
+---
 
-- `Assignment4.ipynb`: Main Python notebook with code and output
-- `Assignment_4.pdf`: Assignment questions.
-- `Campus.jpg`,`Orchid.jpg` & `park.jpg` are the input pictures with corresponding outputs in the folder
-- `{img_name}_histogram` - stores the histogram equalized image
-- `{img_name}_MeanShift_segmented` - stores the mean shift segmented image
-- `{img_name}_MeanShift_boundary` - stores the boundary bilevel image
+Mean-shift applied to three photos - a campus view, an orchid, and a pond. The algorithm clusters nearby pixels in colour space to produce flat, region-like segments. Boundaries are then extracted from the segmented output.
 
-## Instructions
+## Results
 
-1. Open `Assignment4.ipynb` to view and run the code.
-2. Refer to Group C in `Assignment4.pdf` for the specific problem addressed in the notebook.
+### Campus
 
-## Notes
+| Original | Histogram | Segmented | Boundary |
+|:---:|:---:|:---:|:---:|
+| ![](Campus.jpg) | ![](Campus_histogram.jpg) | ![](Campus__MeanShift_segmented.jpg) | ![](Campus_MeanShift_boundary.jpg) |
 
-- Ensure you have the required dependencies installed before running the notebook.
-- Dependencies: numpy, matplotlib, PIL
+### Orchid
+
+| Original | Histogram | Segmented | Boundary |
+|:---:|:---:|:---:|:---:|
+| ![](Orchid.jpg) | ![](Orchid_histogram.jpg) | ![](Orchid__MeanShift_segmented.jpg) | ![](Orchid_MeanShift_boundary.jpg) |
+
+### Pond
+
+| Original | Histogram | Segmented | Boundary |
+|:---:|:---:|:---:|:---:|
+| ![](pond.jpg) | ![](pond_histogram.jpg) | ![](pond__MeanShift_segmented.jpg) | ![](pond_MeanShift_boundary.jpg) |
+
+---
+
+Mean-shift is a non-parametric clustering method as we don't specify the number of cluster but instead each pixel is iteratively shifted toward the local density peak in feature space (colour + position). Pixels that converge to the same peak (or mean) get merged into a segment. The bandwidth parameter helps us control how coarse or fine the segmentation is.
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `Assignment4.ipynb` | Main notebook |
+| `Assignment _4.pdf` | Question sheet (Group C) |
+| `Campus.jpg`, `Orchid.jpg`, `pond.jpg` | Input images |
+| `*_histogram.jpg` | Colour histograms |
+| `*__MeanShift_segmented.jpg` | Segmented images |
+| `*_MeanShift_boundary.jpg` | Boundary images |
+
+
+### Dependencies:
+
+```bash
+pip install numpy matplotlib Pillow scikit-image scipy opencv-python
+```
